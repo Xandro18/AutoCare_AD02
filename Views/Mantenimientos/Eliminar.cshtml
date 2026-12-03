@@ -1,0 +1,70 @@
+﻿@model AutoCare_AD02.Models.Mantenimiento
+
+@{
+    ViewData["Title"] = "Eliminar mantenimiento";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">Confirmar eliminación</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-warning">
+                ¿Está seguro de que desea eliminar este mantenimiento?
+                Esta acción no se puede deshacer.
+            </div>
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Identificador</dt>
+                <dd class="col-sm-8">@Model.Id</dd>
+
+                <dt class="col-sm-4">Vehículo</dt>
+                <dd class="col-sm-8">@Model.PlacaVehiculo</dd>
+
+                <dt class="col-sm-4">Tipo de mantenimiento</dt>
+                <dd class="col-sm-8">@Model.NombreTipoMantenimiento</dd>
+
+                <dt class="col-sm-4">Fecha</dt>
+                <dd class="col-sm-8">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-4">Hora</dt>
+                <dd class="col-sm-8">@Model.Hora.ToString(@"hh\:mm")</dd>
+
+                <dt class="col-sm-4">Kilometraje</dt>
+                <dd class="col-sm-8">@Model.Kilometraje km</dd>
+
+                <dt class="col-sm-4">Estado</dt>
+                <dd class="col-sm-8">@Model.Estado</dd>
+
+                <dt class="col-sm-4">Observaciones</dt>
+                <dd class="col-sm-8">@Model.Observaciones</dd>
+
+            </dl>
+
+            <form asp-action="Eliminar" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <button type="submit" class="btn btn-danger">
+                    Sí, eliminar
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
